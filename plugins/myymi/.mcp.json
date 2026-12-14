@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "myymi": { "type": "http", "url": "https://myymi.com/mcp" }
+  }
+}

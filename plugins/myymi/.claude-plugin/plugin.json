@@ -1,0 +1,16 @@
+{
+  "name": "myymi",
+  "displayName": "Myymi",
+  "version": "1.0.0",
+  "description": "Sell and buy second-hand items on Myymi, the marketplace for Estonia and the Baltics: post an item from a few photos, find deals near you, follow stores and start purchases, all from chat.",
+  "author": { "name": "Myymi", "url": "https://myymi.com" },
+  "homepage": "https://myymi.com/ai",
+  "repository": "https://github.com/mouve-it/myymi-plugins",
+  "license": "MIT",
+  "keywords": ["marketplace", "second-hand", "used", "sell", "buy", "estonia", "baltics", "parcel locker"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://myymi.com/ai",
+  "supportUrl": "https://myymi.com/support",
+  "privacyPolicyUrl": "https://myymi.com/privacy",
+  "termsOfServiceUrl": "https://myymi.com/terms"
+}

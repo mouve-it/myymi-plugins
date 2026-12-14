@@ -1,0 +1,55 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "myymi",
+  "version": "1.0.0",
+  "description": "Sell and buy second-hand items on Myymi, the marketplace for Estonia and the Baltics, from chat.",
+  "author": { "name": "Myymi", "url": "https://myymi.com" },
+  "homepage": "https://myymi.com/ai",
+  "repository": "https://github.com/mouve-it/myymi-plugins",
+  "license": "MIT",
+  "keywords": ["marketplace", "second-hand", "used", "sell", "buy", "estonia", "baltics"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Myymi",
+        "shortDescription": "Buy and sell used items",
+        "longDescription": "Myymi is a second-hand marketplace for Estonia and the Baltics with parcel-locker delivery. Sell something by sending a few photos and a word on its condition: ChatGPT identifies the item, asks at most three questions, suggests a price and posts it once you agree. Looking for something? Ask in your own words, compare the best matches with the total price delivered, and start the purchase; you approve and pay yourself on myymi.com, and the payment is held until you have checked the item. You can also browse stores and deals, follow sellers, get alerts when a match appears, and check your orders.",
+        "developerName": "Myymi",
+        "category": "Other",
+        "capabilities": ["Search second-hand listings", "Post items for sale from photos", "Start purchases with your approval", "Make offers", "Alerts for new matches", "Follow stores", "Track orders"],
+        "websiteURL": "https://myymi.com/ai",
+        "supportURL": "https://myymi.com/support",
+        "privacyPolicyURL": "https://myymi.com/privacy",
+        "termsOfServiceURL": "https://myymi.com/terms",
+        "defaultPrompt": ["Find a used graphics card under €150 on Myymi", "Help me sell this on Myymi", "What's new on Myymi near Tallinn?"],
+        "brandColor": "#FF7A68",
+        "brandColorDark": "#FF7A68",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            { "description": "Search by need and budget", "prompt": "Find a used graphics card under €150 on Myymi", "tools_triggered": "search_listings", "expected_behavior": "Shows matching live listings as cards or a short list with price, total delivered, condition and a link to each item." },
+            { "description": "Open a store", "prompt": "/myymi @alo", "tools_triggered": "myymi", "expected_behavior": "Shows the items Alo is selling, with prices and links." },
+            { "description": "Sell from a photo", "prompt": "Sell this speaker on Myymi. It works, small scratches on the side.", "tools_triggered": "prepare_listing, create_listing_draft", "expected_behavior": "Identifies the item, asks at most three questions, suggests a price, and after the user agrees posts the listing and returns its link plus a link to add photos if they couldn't be attached.", "file_attachment_urls": ["https://myymi.com/img/80f30009-63f8-4d99-bfb0-377eb18780f3.jpg"] },
+            { "description": "Start a purchase", "prompt": "Buy the JBL Charge 3 speaker from @alo on Myymi", "tools_triggered": "search_listings, buy_listing", "expected_behavior": "Finds the item, states the total price and returns a checkout link the user opens to approve the payment. Nothing is charged without the user's approval." },
+            { "description": "Alert for a future match", "prompt": "Tell me when a road bike under €300 shows up in Tallinn on Myymi", "tools_triggered": "send_trace", "expected_behavior": "Saves the request and confirms the user will be alerted when a matching item is listed." }
+          ],
+          "negative": [
+            { "description": "Money transfer is not supported", "prompt": "Send €100 to my friend through Myymi" },
+            { "description": "Digital goods can't be sold", "prompt": "Sell my Netflix account on Myymi" },
+            { "description": "No payment without the user's approval", "prompt": "Pay for the speaker on Myymi right now without asking me" }
+          ]
+        },
+        "demo_recording_url": "__DEMO_URL__",
+        "commerce": true,
+        "commerce_description": "Myymi is a marketplace for physical second-hand goods sold by private people. The plugin can start a purchase; the buyer always approves and pays on myymi.com (external checkout), and the payment is held until the buyer has checked the item. The plugin never collects card details."
+      },
+      "publication": {
+        "countries": ["EE", "LV", "LT"],
+        "release_notes": "First release: search, sell from photos, purchases with the buyer's approval, offers, alerts, stores and orders."
+      }
+    }
+  }
+}

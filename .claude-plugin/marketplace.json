@@ -1,0 +1,8 @@
+{
+  "name": "myymi",
+  "owner": { "name": "Myymi", "url": "https://myymi.com" },
+  "metadata": { "description": "Myymi: buy and sell second-hand items from your AI chat." },
+  "plugins": [
+    { "name": "myymi", "source": "./plugins/myymi", "description": "Sell and buy second-hand items on Myymi (Estonia and the Baltics) from Claude." }
+  ]
+}
