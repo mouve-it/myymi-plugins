@@ -16,6 +16,6 @@ The user sends photos and a short note about condition. Several photos are one i
    - If the upload is blocked (403 `host_not_allowed`, "CONNECT tunnel failed") or you have no file path, don't retry: give the user `attach_url` so they add the photos from their phone.
 6. Show the user the live link and what `tell_user` says.
 
-To take a listing down when the user asks (sold elsewhere, changed their mind, posted twice), find it with `my_listings` and call `remove_listing`. It can't be put back, so if it isn't clear which listing they mean, check the title with them first. Reserved and sold items can't be removed.
+To take a listing down when the user asks (sold elsewhere, changed their mind, posted twice), find it with `my_listings` and call `remove_listing`. If it isn't clear which listing they mean, check the title with them first. Reserved and sold items can't be removed. If they change their mind, `restore_listing` puts it back (`my_listings` with status `removed` finds it).
 
 Phones, tablets, laptops and items over €250 go live only after the seller signs in and taps Publish on the link: say so plainly.
